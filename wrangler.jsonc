@@ -1,0 +1,40 @@
+// wrangler.jsonc: Cloudflare Workers config for soterialc.org
+// Static pages come from dist/ (npm run build). The Worker in worker/index.js runs for the paths in
+// assets.run_worker_first and for the scheduled YouTube check.
+{
+  "name": "soterialc",
+  "account_id": "2db90d096d00b8ac873e13f5dce08fdc", // Sprywebtech account (see ../CLAUDE.md)
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-27",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "force-trailing-slash",
+    // "/" and the Live page: the Worker puts the current videos in before sending them.
+    "run_worker_first": ["/", "/soteria-life-center-live/", "/live-status.json", "/admin", "/admin/*", "/forms/*"]
+  },
+  // Every 2 minutes: check YouTube, so a new live stream shows up quickly. About 2,900 of the 10,000 free API units a day.
+  "triggers": { "crons": ["*/2 * * * *"] },
+  "vars": {
+    "FROM_EMAIL": "noreply@soterialc.org",
+    // Who receives every form message (comma-separated for more than one)
+    "FORM_RECIPIENTS": "info@soterialc.org",
+    "FROM_NAME": "Soteria Life Center Website",
+    "SUBJECT": "New Message - Soteria Life Center",
+    // Cloudflare Turnstile: leave empty until go-live (turns it off). At go-live set "soterialc.org,www.soterialc.org"
+    // together with TURNSTILE_SITEKEY in src/data/site.ts and the TURNSTILE_SECRET secret.
+    "TURNSTILE_HOSTNAMES": ""
+  },
+  // Secrets (set with `npx wrangler secret put NAME`, never in this file):
+  // YOUTUBE_API_KEY, ADMIN_PASSWORD, BREVO_API_KEY, TURNSTILE_SECRET
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "soterialc-leads",
+      "database_id": "1651fd6d-1bed-45cc-8046-33cb542af621",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "observability": { "enabled": true }
+}

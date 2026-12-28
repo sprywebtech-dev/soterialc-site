@@ -1,0 +1,16 @@
+---
+import { SITE } from '../../data/site';
+interface Props { title: string }
+---
+<div class="times">
+  <h3 class="title-sm">{Astro.props.title}</h3>
+  <p class="times__services">Sundays - 10:15am<br />Wednesdays - 7:00pm</p>
+  <h4 class="title-xs">Prayer</h4>
+  <p>Sundays - 9:45am<br />Wednesdays - 6:45pm</p>
+  <p class="times__address">936 S Church Street<br />Smithfield, VA 23430<br /><a href={SITE.directions}>Directions</a></p>
+</div>
+<style>
+  .times { text-align: center; }
+  .times__services { margin-bottom: 15px; }
+  .times__address { margin-top: 18px; }
+</style>

@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import { pickLiveVideo, renderLive } from '../lib/videos.js';
+import fallback from '../data/videos-fallback.json';
+---
+<BaseLayout title="Soteria Life Center Live – Soteria Life Center" description="Watch Soteria Life Center live from Smithfield, VA: Sundays at 10:45am and Wednesdays at 7:15pm. The latest service is here between broadcasts.">
+  <PageHeader title="Soteria Life Center Live" />
+  <section class="section">
+    <div class="container">
+      <h2 class="title-md">Welcome To Our Live Broadcast</h2>
+      <p class="times"><strong>Live services can be viewed at the following times:</strong></p>
+      <p class="times times--last">Sundays at 10:45am and Wednesdays at 7:15pm</p>
+      <!-- Filled in by the Worker (worker/videos.js); this is the fallback. -->
+      <div data-live-video aria-live="polite" set:html={renderLive(pickLiveVideo(fallback, null))} />
+    </div>
+  </section>
+</BaseLayout>
+<script>import '../scripts/videos.ts';</script>
+<style>
+  .times { margin-top: 11px; }
+  .times strong { font-weight: 600; }
+  .times--last { margin-bottom: 40px; }
+</style>

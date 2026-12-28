@@ -1,0 +1,11 @@
+# Copy to .dev.vars (git-ignored) to run the Worker locally with `npm run preview:worker`.
+# In production these are Worker secrets: `npx wrangler secret put NAME`.
+YOUTUBE_API_KEY=
+ADMIN_PASSWORD=
+BREVO_API_KEY=
+# Empty so local tests never email the church (wrangler.jsonc sets the real address)
+FORM_RECIPIENTS=
+# Cloudflare Turnstile with Cloudflare's always-pass test keys: build with
+# `PUBLIC_TURNSTILE_SITEKEY=1x00000000000000000000AA npm run preview:worker` and uncomment these two lines.
+# TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+# TURNSTILE_HOSTNAMES=example.com

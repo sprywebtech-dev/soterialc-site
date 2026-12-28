@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import Icon from '../components/ui/Icon.astro';
+import ways from '../assets/images/site/ways-to-give.png';
+import { SITE } from '../data/site';
+---
+<BaseLayout title="Donate – Soteria Life Center" description="Give to Soteria Life Center in Smithfield, VA, at church or securely online. Your gift helps us live out our vision to serve the world.">
+  <PageHeader title="Donate" />
+  <section class="section section--spaced">
+    <div class="container">
+      <h2 class="title-md upper title">Ways to Give</h2>
+      <div class="split">
+        <div class="prose">
+          <h3>GIVING AT CHURCH</h3>
+          <p>We encourage all of those who are part of our ministry whether in person or via stream to give—but we believe in grace-based giving, not law-based giving, i.e., under compulsion or fear. Your giving should be a response to your gratefulness of how good God is to you and in response to your dependence that He can take care of you.</p>
+          <p>Your gifts will allow God’s work to be done in our midst, in our community, and in the world around us to which we all have been called.</p>
+          <h3>SECURELY GIVE ONLINE</h3>
+          <p>Your information is held securely by an SSL encrypted connection. This information will remain private and will never be given away to third parties, other than to process your scheduled contributions.</p>
+        </div>
+        <div>
+          <div class="give center">
+            <h3 class="title-sm">Securely Give Online</h3>
+            <p>Your gift helps us live out our vision to serve the world.</p>
+            <a class="btn btn--blue" href={SITE.giveOnline}><Icon name="heart" size={16} />Give Online</a>
+          </div>
+          <Image src={ways} alt="Ways To Give Graphic" widths={[614, 1228]} sizes="(max-width: 767px) 100vw, 614px" />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .title { margin-bottom: 30px; }
+  .give { margin-bottom: 30px; padding: 30px; background: var(--color-mist); }
+  .give h3, .give p { margin-bottom: 20px; }
+</style>

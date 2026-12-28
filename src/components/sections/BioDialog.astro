@@ -1,0 +1,26 @@
+---
+/** Popup opened by any `data-dialog="<id>"` button. */
+import Icon from '../ui/Icon.astro';
+interface Props { id: string; label: string }
+const { id, label } = Astro.props;
+---
+<dialog id={id} class="bio" aria-label={label}>
+  <form method="dialog"><button class="bio__close" aria-label="Close"><Icon name="close" size={24} /></button></form>
+  <p><slot /></p>
+</dialog>
+<style>
+  .bio { width: 450px; max-width: calc(100vw - 30px); max-height: calc(100vh - 30px); padding: 30px; border: 0; color: var(--color-text); overflow-y: auto; }
+  .bio::backdrop { background: rgb(0 0 0 / 0.7); }
+  .bio__close { position: absolute; top: 5px; right: 5px; padding: 4px; color: #fff; background: #333; border: 0; cursor: pointer; }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-dialog]').forEach((button) => {
+    const dialog = document.getElementById(button.dataset.dialog!) as HTMLDialogElement;
+    button.addEventListener('click', () => dialog.showModal());
+  });
+  // A click on the dark area around the text closes it.
+  document.querySelectorAll('dialog').forEach((dialog) => dialog.addEventListener('click', (e) => {
+    const r = dialog.getBoundingClientRect();
+    if (e.target === dialog && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) dialog.close();
+  }));
+</script>

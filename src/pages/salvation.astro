@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import Form from '../components/ui/Form.astro';
+---
+<BaseLayout title="Salvation – Soteria Life Center" description="How to receive Jesus Christ as your Lord and Savior, and a free e-gift from Soteria Life Center to help you get started.">
+  <PageHeader title="Salvation" />
+  <section class="section section--spaced">
+    <div class="container container--narrow">
+      <div class="prose">
+        <p>In order for you to enjoy what God has predestined for you both in this lifetime and thereafter, you must first be born again. Choosing to receive Jesus Christ as your Lord and Savior is the most important decision you’ll ever make! It is not hard or difficult. In fact, it is quite simple. The book of Romans 10:9-10,13 provides instructions on how to do this. It says:</p>
+        <blockquote>“If you openly declare that Jesus is Lord and believe in your heart that God raised him from the dead, you will be saved. For it is by believing in your heart that you are made right with God, and it is by openly declaring your faith that you are saved”.<br />For “everyone who calls on the name of the LORD will be saved.”<br />(Romans 10:9-10,13, New Living Translation)</blockquote>
+      </div>
+      <div class="gift">
+        <div class="gift__text">
+          <h2 class="title-md">Receive a Free Gift</h2>
+          <p>If you received Christ as your personal Savior, please let us know by filling out the form below and we will send you a free e-gift to help you get started in this amazing journey ahead.</p>
+        </div>
+        <div class="gift__form">
+          <Form
+            id="salvation-form"
+            formName="Salvation Form"
+            submitLabel="Submit"
+            compact
+            fields={[
+              { name: 'name', label: 'Full Name', placeholder: 'Full Name', required: true, half: true, autocomplete: 'name' },
+              { name: 'email', label: 'Email Address', type: 'email', placeholder: 'Email Address', required: true, half: true, autocomplete: 'email' },
+              { name: 'address', label: 'Street Address', placeholder: 'Street Address', required: true, half: true, autocomplete: 'street-address' },
+              { name: 'city_state_zip', label: 'City, State, and Zip', placeholder: 'City, State, and Zip', required: true, half: true },
+              { name: 'message', label: 'Your Message', type: 'textarea', placeholder: 'Your message...', required: true },
+            ]}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<script>import '../scripts/forms.ts';</script>
+<style>
+  .gift { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 48px; border: 2px solid var(--color-sky); }
+  .gift__text { display: flex; flex-direction: column; justify-content: center; gap: 20px; padding: 30px; background: var(--color-mist); }
+  .gift__form { padding: 60px 30px 30px; background: var(--color-sky); }
+  @media (max-width: 1023px) { .gift { grid-template-columns: minmax(0, 1fr); } }
+</style>

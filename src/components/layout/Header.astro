@@ -1,0 +1,141 @@
+---
+/** Gideon bar + logo + menu. `overlay` = the homepage: white on the hero photo, dark once scrolled. */
+import { Image, getImage } from 'astro:assets';
+import logo from '../../assets/images/site/logo.png';
+import logoWhite from '../../assets/images/site/logo-white.png';
+import barImage from '../../assets/images/site/gideon-bar-background.jpg';
+import Icon from '../ui/Icon.astro';
+import { NAV, SITE } from '../../data/site';
+
+interface Props { overlay?: boolean }
+const { overlay = false } = Astro.props;
+const bar = await getImage({ src: barImage, width: 1600, format: 'webp', quality: 70 });
+const path = Astro.url.pathname;
+---
+<header class:list={['header', { 'header--overlay': overlay }]} data-header>
+  <div class="bar" style={`--bar-image: url("${bar.src}")`}>
+    <p class="bar__text">GIDEON’S ARMY RENOVATION & REBUILDING PROJECT 2026</p>
+    <div class="bar__buttons">
+      <a class="bar__button" href={SITE.gideonPage}>Learn More</a>
+      <a class="bar__button bar__button--light" href={SITE.gideonDonate}>Donate</a>
+    </div>
+  </div>
+  <div class="main">
+    <a class="logo" href="/">
+      <Image src={overlay ? logoWhite : logo} alt="Soteria Life Center" width={overlay ? 300 : 430} loading="eager" />
+    </a>
+    <button class="toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
+      <span class="sr-only">Menu</span><span class="toggle__lines" aria-hidden="true"></span>
+    </button>
+    <nav id="site-menu" class="nav" aria-label="Main">
+      <ul class="menu">
+        {NAV.map((item) => item.children ? (
+          <li class="item item--parent" data-dropdown>
+            <button class="link" type="button" aria-expanded="false">{item.label}<Icon name="chevron" size={20} class="chevron" /></button>
+            <ul class="dropdown">
+              {item.children.map((child) => <li><a class="dropdown__link" href={child.href}>{child.label}</a></li>)}
+            </ul>
+          </li>
+        ) : (
+          <li class="item"><a class="link" href={item.href} aria-current={item.href === path ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header { position: sticky; top: 0; z-index: 50; width: 100%; box-shadow: 20px 0 12px 3px #00000025; }
+  .header--overlay { position: fixed; box-shadow: none; transition: background-color 0.3s; }
+  .header--overlay.is-stuck { background: #000000cf; }
+
+  .bar { position: relative; display: flex; justify-content: center; align-items: center; gap: 30px; padding: 15px; background: var(--bar-image) 50% 100% / cover; isolation: isolate; }
+  .bar::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #543b18; opacity: 0.6; }
+  .bar__text { font: 700 20px/1.4 var(--font-heading); color: #fff; }
+  .bar__buttons { display: flex; gap: 20px; flex: none; }
+  .bar__button { padding: 8px 16px; font-size: 16px; font-weight: 500; line-height: 16px; text-align: center; color: #fff; background: var(--color-ink); border: 1px solid var(--color-ink); border-radius: var(--radius); }
+  .bar__button:hover { background: #374151; border-color: #374151; }
+  .bar__button--light { color: #333; background: #fff; border-color: transparent; }
+  .bar__button--light:hover { color: #fff; }
+
+  .main { position: relative; display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; }
+  .header:not(.header--overlay) .main { background: #fff; }
+  .logo img { width: 215px; }
+  .menu { display: flex; align-items: center; gap: 5px; margin: 0; padding: 0; list-style: none; }
+  .item { position: relative; }
+  .link { position: relative; display: flex; align-items: center; gap: 5px; padding: 20px 15px; font: 300 15.75px/16px var(--font-body); text-transform: uppercase; color: #000; background: none; border: 0; cursor: pointer; }
+  .header--overlay .link { color: #fff; }
+  .link::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; background: currentColor; scale: 0 1; transition: scale 0.2s; }
+  .link:hover::after, .link[aria-current]::after, .item.is-open > .link::after { scale: 1 1; }
+  .chevron { margin: -2px 0; transition: rotate 0.2s; }
+  .dropdown { margin: 0; padding: 0; list-style: none; }
+
+  @media (min-width: 768px) {
+    .dropdown { position: absolute; top: calc(100% + 20px); left: 0; width: 260px; padding: 15px 0; background: #fff; border-radius: 8px; visibility: hidden; opacity: 0; translate: 0 8px; transition: opacity 0.2s, translate 0.2s, visibility 0.2s; box-shadow: 0 50px 100px -20px rgb(50 50 93 / 0.25), 0 30px 60px -30px rgb(0 0 0 / 0.3); }
+    .item:nth-last-child(-n + 3) .dropdown { left: auto; right: -80px; }
+    /* Keeps the menu open while the pointer crosses the gap. */
+    .dropdown::before { content: ''; position: absolute; inset: -20px 0 100%; }
+    .item--parent:hover .dropdown, .item.is-open .dropdown { visibility: visible; opacity: 1; translate: 0 0; }
+    .item--parent:hover .chevron, .item.is-open .chevron { rotate: 180deg; }
+    .dropdown li + li { margin-top: 14px; }
+    .dropdown__link { display: block; padding: 8px 16px; font-size: 15.75px; line-height: 24px; color: #000; }
+    .dropdown__link:hover { color: #efefef; background: #333; }
+    .toggle { display: none; }
+  }
+  @media (max-width: 1119px) {
+    .bar__text { font-size: 18px; max-width: 450px; }
+    .logo img { width: 150px; }
+    .link { padding-inline: 12px; }
+  }
+  @media (max-width: 767px) {
+    .header { position: relative; }
+    .header--overlay { position: absolute; }
+    .bar { flex-direction: column; gap: 10px; text-align: center; }
+    .bar__button { min-width: 120px; }
+    .toggle { width: 32px; height: 32px; padding: 0; background: none; border: 0; color: #000; cursor: pointer; }
+    .header--overlay .toggle { color: #fff; }
+    .toggle__lines, .toggle__lines::before, .toggle__lines::after { content: ''; display: block; position: relative; height: 4px; background: currentColor; transition: rotate 0.2s, translate 0.2s; }
+    .toggle__lines::before { position: absolute; inset: -10px 0 auto; }
+    .toggle__lines::after { position: absolute; inset: 10px 0 auto; }
+    .toggle[aria-expanded='true'] .toggle__lines { background: none; }
+    .toggle[aria-expanded='true'] .toggle__lines::before { translate: 0 10px; rotate: 45deg; background: currentColor; }
+    .toggle[aria-expanded='true'] .toggle__lines::after { translate: 0 -10px; rotate: -45deg; background: currentColor; }
+    .nav { display: none; position: absolute; inset: 100% 0 auto; background: #fff; box-shadow: 0 10px 20px rgb(0 0 0 / 0.15); }
+    .nav.is-open { display: block; }
+    .menu { display: block; }
+    .link, .header--overlay .link { width: 100%; justify-content: space-between; padding: 20px; font-weight: 500; text-transform: none; color: #000; border-bottom: 1px solid #e5e7eb; }
+    .link::after { display: none; }
+    .link[aria-current] { background: var(--color-mist); }
+    .dropdown { display: none; background: var(--color-mist); }
+    .item.is-open .dropdown { display: block; }
+    .item.is-open .chevron { rotate: 180deg; }
+    .dropdown__link { display: block; padding: 16px 20px 16px 36px; font-size: 15.75px; color: #000; border-bottom: 1px solid #e5e7eb; }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+  const toggle = header.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
+  const nav = header.querySelector<HTMLElement>('nav')!;
+  const dropdowns = [...header.querySelectorAll<HTMLElement>('[data-dropdown]')];
+
+  const setMenu = (open: boolean) => { nav.classList.toggle('is-open', open); toggle.setAttribute('aria-expanded', String(open)); };
+  const setDropdown = (item: HTMLElement, open: boolean) => { item.classList.toggle('is-open', open); item.querySelector('button')!.setAttribute('aria-expanded', String(open)); };
+
+  toggle.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
+  dropdowns.forEach((item) => item.querySelector('button')!.addEventListener('click', () => {
+    const open = !item.classList.contains('is-open');
+    dropdowns.forEach((other) => setDropdown(other, other === item && open));
+  }));
+  document.addEventListener('click', (e) => { if (!header.contains(e.target as Node)) { setMenu(false); dropdowns.forEach((d) => setDropdown(d, false)); } });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    dropdowns.filter((d) => d.classList.contains('is-open')).forEach((d) => { setDropdown(d, false); d.querySelector('button')!.focus(); });
+    if (nav.classList.contains('is-open')) { setMenu(false); toggle.focus(); }
+  });
+  nav.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) { setMenu(false); dropdowns.forEach((d) => setDropdown(d, false)); } });
+
+  const onScroll = () => header.classList.toggle('is-stuck', scrollY > 100);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>

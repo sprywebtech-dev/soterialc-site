@@ -1,0 +1,15 @@
+---
+/** Wavy edge between two sections. `flip` puts it at the top of a section, `mirror` reverses it left to right. */
+interface Props { height: number; color?: string; opacity?: number; flip?: boolean; mirror?: boolean; width?: string }
+const { height, color = '#fff', opacity = 1, flip = false, mirror = false, width = '100%' } = Astro.props;
+---
+<svg class:list={['waves', { 'waves--top': flip }]} viewBox="0 0 1000 100" preserveAspectRatio="none" fill={color} aria-hidden="true"
+  style={`height:${height}px;width:${width};opacity:${opacity};transform:scale(${mirror ? -1 : 1},${flip ? -1 : 1})`}>
+  <path d="M1000,40c0,0 -120.077,-38.076 -250,-38c-129.923,0.076 -345.105,78 -500,78c-154.895,0 -250,-30 -250,-30l0,50l1000,0l0,-60Z" />
+  <path d="M1000,40c0,0 -120.077,-38.076 -250,-38c-129.923,0.076 -345.105,73 -500,73c-154.895,0 -250,-45 -250,-45l0,70l1000,0l0,-60Z" opacity="0.4" />
+  <path d="M1000,40c0,0 -120.077,-38.076 -250,-38c-129.923,0.076 -345.105,68 -500,68c-154.895,0 -250,-65 -250,-65l0,95l1000,0l0,-60Z" opacity="0.4" />
+</svg>
+<style>
+  .waves { position: absolute; left: 0; bottom: 0; pointer-events: none; }
+  .waves--top { bottom: auto; top: 0; }
+</style>

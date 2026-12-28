@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import Waves from '../components/ui/Waves.astro';
+---
+<BaseLayout title="What To Expect – Soteria Life Center" description="Your first visit to Soteria Life Center in Smithfield, VA: a warm greeting, a casual atmosphere, worship music of all kinds and anointed teaching.">
+  <PageHeader title="What To Expect" />
+  <section class="section">
+    <div class="container">
+      <p class="narrow">While we think it is vitally important to create a warm and fun environment for you including worship music of all types, giving praise to Almighty God, leaving you refreshed and ready to conquer all, what you may ultimately expect is anointed teaching that will transform, increase, and propel your life.<br /><br />Jesus said every plant the Father has not planted shall be rooted out. Those plants represent belief systems. Unfortunately, most of God’s children have belief systems that leave them at the mercy of the enemy. At SLC, we will pluck up those old plants (trees) by the root, replacing them with new trees (belief systems) that will reveal who you are in Christ; that you are not only a sign and wonder, but also designed to manifest signs, miracles and wonders in your life today. Yes, you can expect to leave equipped to take over and get back everything the enemy has stolen from you.</p>
+    </div>
+  </section>
+  <section class="section section--mist section--spaced">
+    <Waves height={27} flip mirror />
+    <Waves height={25} mirror />
+    <div class="container welcomed">
+      <h2 class="title-lg">Expect To Feel Welcomed</h2>
+      <div class="prose narrow welcomed__text">
+        <p>At Soteria you will discover a warm group of real people dedicated to following our Lord and Savior, Jesus Christ. From the moment you walk up to the building you can expect…</p>
+        <h3 class="title-xs">A Warm Greeting</h3>
+        <p>A heartfelt greeting is part of what makes a church a church. No matter what question you might have, just ask. Our greeters are there to help you get settled and comfortable.</p>
+        <h3 class="title-xs">Fun</h3>
+        <p>A casual atmosphere where friendships can form and relationships deepen. A place that is serious about joy, true joy, the kind of joy that comes from a real relationship with God and others.</p>
+        <h3 class="title-xs">Conversation</h3>
+        <p>Expect to be noticed. Expect people to say something like, “Hi, we haven’t met before, is this your first time?” Expect for people to reach out to you in love.</p>
+        <h3 class="title-xs">Worship</h3>
+        <p>We love music, all kinds of music. From hymns to the occasional hip hop, we use music to show our Lord how much we love and honor Him.</p>
+        <h3 class="title-xs">The Word</h3>
+        <p>The Bible tells us to speak the Word only. The Bible is God’s truth. At Soteria we seek to explore, understand and apply God’s Word to our lives at every level in a spirit of love. You will find a growing variety of resources to help you grow in the Word at Soteria.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .narrow { max-width: 960px; margin-inline: auto; }
+  .welcomed h2 { text-align: center; }
+  .welcomed { padding-top: 150px; }
+  .welcomed__text { margin-block: 40px 50px; }
+  .prose > h3 { font-size: 22px; margin: 29.3px 0; }
+  @media (max-width: 767px) { .welcomed { padding-top: 80px; } .welcomed h2 { text-align: left; } }
+</style>

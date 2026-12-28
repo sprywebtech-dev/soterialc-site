@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import Form from '../components/ui/Form.astro';
+import { SITE } from '../data/site';
+---
+<BaseLayout title="Contact Us – Soteria Life Center" description="Contact Soteria Life Center: 936 S Church Street, Smithfield, VA 23430, (757) 356-9727. Send us a message or get directions.">
+  <PageHeader title="Contact Us" />
+  <section class="section section--spaced">
+    <div class="container contact">
+      <div>
+        <p class="lead"><strong>Have a question or need more information?<br />Send Us A Message</strong></p>
+        <Form
+          id="contact-form"
+          formName="Contact Us Form"
+          submitLabel="Submit"
+          fields={[
+            { name: 'name', label: 'First and Last Name', placeholder: 'First and Last Name', required: true, autocomplete: 'name' },
+            { name: 'email', label: 'Email', type: 'email', required: true, autocomplete: 'email' },
+            { name: 'message', label: 'Message', type: 'textarea', required: true },
+          ]}
+        />
+      </div>
+      <div class="prose">
+        <p><strong>Address</strong><br />Soteria Life Center<br />936 S Church Street<br />Smithfield, VA 23430<br /><a href="https://goo.gl/maps/tnpvoKLxbErc43eYA">GOOGLE MAP</a></p>
+        <p><strong>Mail</strong><br />PO BOX 911<br />SMITHFIELD, VA, 23431</p>
+        <p><strong>Contact Us</strong><br /><a class="phone" href={SITE.phoneHref}>{SITE.phone}</a><br />{SITE.fax} Fax<br /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+        <p><strong>Support Hours</strong><br />9:00am – 1:00pm<br />TUES & THURS (EST)</p>
+      </div>
+      <iframe title="Map to Soteria Life Center" loading="lazy" src="https://maps.google.com/maps?q=Soteria+Life+Center%2C+936+S+Church+Street%2C+Smithfield%2C+VA+23430&t=m&z=14&output=embed&iwloc=near"></iframe>
+    </div>
+  </section>
+</BaseLayout>
+<script>import '../scripts/forms.ts';</script>
+<style>
+  .contact { display: grid; grid-template-columns: 399fr 233fr 565fr; gap: 32px; }
+  .lead { max-width: 350px; margin-bottom: 20px; text-align: center; }
+  .phone { color: inherit; }
+  iframe { width: 100%; max-width: 450px; height: 400px; border: 0; }
+  @media (max-width: 1119px) { .contact { grid-template-columns: minmax(0, 1fr); } }
+</style>

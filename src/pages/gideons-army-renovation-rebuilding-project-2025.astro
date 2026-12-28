@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import building from '../assets/images/gideon/building-project.jpg';
+import children from '../assets/images/gideon/childrens-ministry.jpg';
+import logo from '../assets/images/gideon/gideon-logo.png';
+import { SITE } from '../data/site';
+---
+<BaseLayout title="GIDEON’S ARMY RENOVATION & REBUILDING PROJECT 2026 – Soteria Life Center" description="Help renovate Soteria Life Center's 100-year-old church building and children's ministry in Smithfield, VA, with a one-time gift or a pledge.">
+  <PageHeader title="GIDEON’S ARMY RENOVATION & REBUILDING PROJECT 2026" />
+  <section class="section">
+    <div class="container split split--stack-tablet" style="--left: 60%">
+      <div>
+        <h2 class="title-sm intro__title">An Exciting Opportunity to Partner with Us</h2>
+        <div class="prose copy">
+          <p><strong>You are invited to be a part of something extraordinary.</strong> As we look forward to all that God will accomplish through us in the coming year, we are reminded of the story in 2 Samuel 7, where King David recognized the importance of honoring God’s presence. He felt it was inappropriate for him to live in a grand palace while the ark of the covenant, representing God’s presence, dwelled in a tent. Though we know today that God doesn’t dwell in a physical building, we believe the space where we come together for worship and spiritual growth should reflect his majesty and magnificence.</p>
+          <p>Our church building is over 100 years old, and while we’ve made improvements over the years, it is now in need of some significant upgrades. These renovations are crucial to creating a space that will serve our current congregation and future generations of believers.</p>
+        </div>
+        <div class="btn-row"><a class="btn btn--primary" href="#partner-with-us">Learn How To Help</a><a class="btn btn--primary" href={SITE.gideonDonate}>Donate Now</a></div>
+      </div>
+      <Image class="photo" src={building} alt="Gideon Building Project Giving Opportunity" widths={[488, 768, 976]} sizes="(max-width: 1023px) 100vw, 488px" loading="eager" />
+    </div>
+  </section>
+  <section class="section section--mist">
+    <div class="container split children" style="--left: 40%">
+      <Image class="photo" src={children} alt="Gideon Building Project for Children's Ministry" widths={[488, 768, 976]} sizes="(max-width: 767px) 100vw, 488px" />
+      <div>
+        <h2 class="title-lg upper">FOCUS ON OUR CHILDREN’S MINISTRY</h2>
+        <p class="copy">In addition to our facility upgrades, we are excited to announce that we are in the process of revitalizing our children’s ministry. We believe this is one of the most vital areas of our Church, as we prepare the next generation of glory carriers for the Kingdom of God. Several important projects are already underway, and there are many more planned for the year ahead.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#partner-with-us">Learn How To Help</a><a class="btn btn--primary" href={SITE.gideonDonate}>Donate Now</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section section--spaced" id="partner-with-us">
+    <div class="container">
+      <h2 class="title-md upper ways__title">How You Can Partner With Us</h2>
+      <div class="split split--stack-tablet ways" style="--left: 60%">
+        <div class="ways__list">
+          <div class="way"><p>1. Make a one-time gift – your financial contribution, of any amount, will directly support these crucial projects.</p><a class="btn btn--primary" href={SITE.gideonDonate}>Donate Today</a></div>
+          <div class="way way--sky"><p>2. Join our 2026 pledge program – if you feel led, we invite you to commit to a pledge for the coming year.</p><a class="btn btn--primary" href={SITE.gideonDonate}>Pledge Today</a></div>
+        </div>
+        <Image class="ways__logo" src={logo} alt="Gideon Project Logo" width={450} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .intro__title { margin-bottom: 20px; }
+  .copy { margin-bottom: 30px; }
+  .photo { width: 100%; }
+  .children { align-items: center; }
+  .ways__title { margin-bottom: 30px; }
+  .ways { align-items: center; }
+  .ways__list { display: grid; gap: 30px; }
+  .way { padding: 30px; background: var(--color-mist); border: 1px solid #576471; }
+  .way--sky { background: var(--color-sky); }
+  .way p { margin-bottom: 20px; }
+  .ways__logo { margin: 0 auto; }
+</style>

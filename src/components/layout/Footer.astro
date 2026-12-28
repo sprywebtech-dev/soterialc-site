@@ -1,0 +1,22 @@
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__row">
+      <p>© <span data-current-year>{new Date().getFullYear()}</span> SoteriaLC.org. All rights reserved.</p>
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms-and-conditions/">Terms and Conditions</a>
+    </div>
+    <p class="footer__credit">website by <a href="https://sprywebtech.com">sprywebtech.com</a></p>
+  </div>
+</footer>
+<script is:inline>
+  // The year is set at build time; this keeps it current between rebuilds.
+  document.querySelectorAll('[data-current-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
+</script>
+<style>
+  .footer { background: var(--color-sky); }
+  .footer__inner { padding-bottom: 15px; }
+  .footer__row { display: flex; flex-wrap: wrap; gap: 0 10px; margin-bottom: 50px; }
+  .footer__credit { font-size: 14px; text-align: right; }
+  .footer__credit a { color: inherit; }
+  @media (max-width: 767px) { .footer__row { margin-bottom: 30px; } }
+</style>

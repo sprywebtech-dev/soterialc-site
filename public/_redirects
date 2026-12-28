@@ -1,0 +1,13 @@
+# public/_redirects: Cloudflare 301 redirects for old WordPress URLs.
+# Page redirects are added at build time from `redirects` in astro.config.mjs; edit those there.
+/wp-content/uploads/2026/01/DECREES_2026_THE_YEAR_OF_TANGIBLE_GLORY.pdf  /downloads/2026-decrees-the-year-of-tangible-glory.pdf  301
+# Past years' declarations were removed (2026-12-27).
+/wp-content/uploads/2025/08/2025_The_Year_of_the_Greater_Glory.pdf  /  301
+/wp-content/uploads/2025/08/2025-Declaration.mp3  /  301
+/feed/          /        301
+/feed           /        301
+/author/*       /        301
+# Staff used to set the live link in the WordPress dashboard.
+/wp-admin/*     /admin/  302
+/wp-admin       /admin/  302
+/wp-login.php   /admin/  302

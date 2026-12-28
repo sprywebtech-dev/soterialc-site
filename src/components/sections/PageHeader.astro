@@ -1,0 +1,24 @@
+---
+/** Photo banner with the page title and wavy bottom edge. */
+import { getImage } from 'astro:assets';
+import photo from '../../assets/images/site/page-title-background.jpg';
+import Waves from '../ui/Waves.astro';
+interface Props { title: string }
+const bg = await getImage({ src: photo, width: 1920, format: 'webp', quality: 70 });
+---
+<section class="page-header" style={`--photo: url("${bg.src}")`}>
+  <Waves height={29} color="#d0deeb" opacity={0.3} />
+  <Waves height={29} color="#617384" opacity={0.61} width="283%" mirror />
+  <Waves height={39} color="#617384" opacity={0.5} />
+  <Waves height={27} opacity={0.25} mirror />
+  <Waves height={18} mirror />
+  <Waves height={24} />
+  <div class="container"><h1>{Astro.props.title}</h1></div>
+</section>
+<style>
+  .page-header { position: relative; overflow: hidden; background: var(--photo) 50% 50% / cover; isolation: isolate; }
+  .page-header::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--color-slate); opacity: 0.6; }
+  .container { padding-bottom: 80px; }
+  h1 { font-size: 40px; text-align: center; text-transform: uppercase; color: #fff; }
+  @media (max-width: 767px) { .container { padding-bottom: 50px; } h1 { font-size: 28px; } }
+</style>

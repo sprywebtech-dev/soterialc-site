@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import ServiceTimes from '../components/sections/ServiceTimes.astro';
+---
+<BaseLayout title="Events – Soteria Life Center" description="Upcoming events and weekly services at Soteria Life Center in Smithfield, VA.">
+  <PageHeader title="Events" />
+  <section class="section section--spaced">
+    <div class="container center">
+      <p class="note">There are no special events listed right now. Please join us for our weekly services.</p>
+      <ServiceTimes title="Weekly Services" />
+    </div>
+  </section>
+</BaseLayout>
+<style>.note { margin-bottom: 30px; }</style>

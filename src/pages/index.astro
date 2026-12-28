@@ -1,0 +1,195 @@
+---
+import { Image, getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServiceTimes from '../components/sections/ServiceTimes.astro';
+import BioDialog from '../components/sections/BioDialog.astro';
+import Icon from '../components/ui/Icon.astro';
+import heroPhoto from '../assets/images/home/hero.jpg';
+import replaysPhoto from '../assets/images/home/replays-background.jpg';
+import perry from '../assets/images/home/pastor-perry-moss.png';
+import belinda from '../assets/images/home/dr-belinda-moss.png';
+import perrySignature from '../assets/images/home/signature-perry-moss.png';
+import belindaSignature from '../assets/images/home/signature-belinda-moss.png';
+import { BOOKS } from '../data/books';
+import { SITE } from '../data/site';
+import { renderFeed } from '../lib/videos.js';
+import fallback from '../data/videos-fallback.json';
+
+const hero = await getImage({ src: heroPhoto, width: 1920, format: 'webp', quality: 75 });
+const replays = await getImage({ src: replaysPhoto, width: 1920, format: 'webp', quality: 70 });
+---
+<BaseLayout
+  title="Soteria Life Center – Where Love Inspires Growth"
+  description="Soteria Life Center is a non-denominational church in Smithfield, VA. Join us Sundays at 10:15am and Wednesdays at 7:00pm, in person or live online."
+  overlayHeader
+>
+  <section class="hero" style={`--photo: url("${hero.src}")`}>
+    <div class="container hero__inner">
+      <h1>Soteria Life Center</h1>
+      <p class="hero__tagline">Where LOVE Inspires GROWTH</p>
+      <a class="btn btn--light hero__live" href="/soteria-life-center-live/"><Icon name="youtube" />Watch Us Live</a>
+      <h2>INSPIRATION For A Successful 2026</h2>
+      <p class="hero__text">Click to discover God's plan for you in 2026.</p>
+      <a class="btn btn--light hero__decrees" href="/downloads/2026-decrees-the-year-of-tangible-glory.pdf">2026 Decrees</a>
+      <a class="btn btn--gold hero__gideon" href={SITE.gideonPage}>Gideon's Army Rebuilding Project</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container center">
+      <h2 class="title-xl welcome__title">WELCOME TO SOTERIA LIFE CENTER</h2>
+      <div class="split split--stack-tablet" style="--left: 70%">
+        <div class="mission">
+          <h3 class="title-md">VISION AND MISSION MANDATE</h3>
+          <hr />
+          <p class="mission__label">The Vision of Soteria Life Center</p>
+          <p class="mission__vision">To become one of the premier ministries in Hampton Roads providing God’s grace, peace, love, and life-transforming Word to every person who walks through our doors, joins us online, or with whom we are in contact.<br /><br />OUR MOTTO: SLC: very important men and women serving very important men and women!</p>
+          <p class="mission__label">Our Mission Statement</p>
+          <p>The mission of Soteria Life Center is to produce life-givers by teaching “the Word” with simplicity and understanding to such a degree that they achieve the same results as Jesus Christ, the Anointed one and his anointing, who went about doing good, and healing all who were oppressed of the devil. We believe that Soteria: deliverance, preservation, healing, soundness, restoration, wholeness, and prosperity is available to believers in this lifetime. It is our goal to assist the body of Christ in becoming “Soterians,” so they can change their own lives, those with whom they are in contact, and ultimately the world.</p>
+        </div>
+        <div class="services"><ServiceTimes title="Services" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pastor pastor--sky" id="slc-pastors">
+    <div class="container pastor__container">
+      <h2 class="title-xl center pastor__heading">Our Pastors</h2>
+      <div class="split split--stack-tablet pastor__columns">
+        <Image class="pastor__photo" src={perry} alt="Pastor Perry Moss Jr." width={514} />
+        <div class="pastor__card">
+          <h3 class="title-sm">Pastor Perry Moss Jr.</h3>
+          <p>Pastor Perry Moss, Jr. is the senior pastor of Soteria Life Center, a non-denominational church whose mission is to help people develop spiritually so they can fulfill their destiny. He takes his call of preparing the body of Christ to operate in miracles, signs, and wonders to demonstrate that God is very much alive very seriously. He believes the body of Christ should move outside the four walls of the church and affect change throughout all spheres of culture, himself setting the example by personally accepting appointments on several community advisory boards. Pastor Moss is also a life coach assisting people and entrepreneurs in identifying their true gifts to ensure total life prosperity. He is married to Dr. Belinda G. Moss, Co-Pastor, conference speaker, and author. They both reside in Smithfield, Virginia. They have one daughter and a granddaughter whom they treasure.</p>
+          <Image class="pastor__signature" src={perrySignature} alt="Perry Moss Signature" width={600} />
+          <button class="btn btn--outline" type="button" data-dialog="perry-moss-bio">Learn More About Pastor Moss</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pastor pastor--slate">
+    <div class="container pastor__container">
+      <div class="split split--stack-tablet pastor__columns">
+        <div class="pastor__card">
+          <h3 class="title-sm">Dr. Belinda G. Moss</h3>
+          <p>Dr. Moss is Co-Pastor and Executive Director of Soteria Life Center. She is a retired Air Force officer who holds two Master’s Degrees and a Doctorate in Counseling Supervision & Education. A firm believer in the 7 Mountain mandate, she teaches globally, the importance of the body of Christ defining and utilizing their gifts and talents to affect changes in this world—solutions deliverable only by believers. An accomplished author, her books have brought her before great men and created a platform for her to change lives cross-culturally. She is married to Pastor Perry Moss, Jr., senior Pastor of Soteria Life Center. They both reside in Smithfield, Virginia and have one daughter, granddaughter, and now a great granddaughter whom they treasure.</p>
+          <Image class="pastor__signature" src={belindaSignature} alt="Dr. Belinda G. Moss Signature" width={600} />
+          <button class="btn btn--outline" type="button" data-dialog="belinda-moss-bio">Learn More About Dr. Moss</button>
+        </div>
+        <Image class="pastor__photo" src={belinda} alt="Dr. Moss" width={434} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split visit">
+      <div class="visit__times"><ServiceTimes title="Weekly Services" /></div>
+      <iframe class="visit__map" title="Map to Soteria Life Center" loading="lazy" src="https://maps.google.com/maps?q=936+S+Church+Street%2C+Smithfield%2C+VA+23430&t=m&z=13&output=embed&iwloc=near"></iframe>
+    </div>
+  </section>
+
+  <section class="section replays-section" style={`--photo: url("${replays.src}")`}>
+    <div class="container">
+      <h2 class="title-xl center">Live Replays</h2>
+      <h3 class="title-sm divider">Sunday Replays</h3>
+      <ul class="replays" data-video-feed="sunday" set:html={renderFeed(fallback.sunday)} />
+      <h3 class="title-sm divider">Wednesday Replays</h3>
+      <ul class="replays" data-video-feed="wednesday" set:html={renderFeed(fallback.wednesday)} />
+      <p class="center"><a class="subscribe" href={SITE.youtube}><Icon name="youtube" size={16} />Subscribe</a></p>
+    </div>
+  </section>
+
+  {BOOKS.map((book, i) => (
+    <section class:list={['section', { 'section--mist': i % 2 === 0 }]}>
+      <div class:list={['container split book', { 'book--right': i % 2 === 1 }]} style={`--left: ${i % 2 ? 70 : 30}%`}>
+        <Image class="book__cover" src={book.cover} alt={book.alt} widths={[362, 724]} sizes="(max-width: 767px) 100vw, 362px" />
+        <div class="book__text">
+          <h2 class="title-md upper">{book.title}</h2>
+          {book.subtitleLink ? <a class="book__subtitle" href={SITE.books}>{book.subtitle}</a> : <p class="book__subtitle">{book.subtitle}</p>}
+          <p class="book__description">{book.text}</p>
+          <a class="btn" href={SITE.books} aria-label={`Order Now: ${book.title}`}>Order Now<Icon name="arrow-up-right" size={16} /></a>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <BioDialog id="perry-moss-bio" label="About Pastor Perry Moss Jr.">
+    <strong>Perry Moss</strong> is a retired Air Force officer whose professional training, profound teaching gift, and respect and recognition in the community resulted in his appointment to several advisory boards in the town of Smithfield and Isle of Wight County, Virginia. A former member of the YMCA Board, he was instrumental in the expansion of several programs to accommodate disadvantaged families. As a member of Community Help In Progress (C.H.I.P.), a partnership between the Smithfield Police Department and members of the local community, he assisted in identifying and empowering at-risk children to ensure equal opportunity, regardless of demographics. Selected as a member of the Isle of Wight County Schools’ Action Team, he was not only instrumental in bridging the gap between parents and school officials, but in improving the educational system in the Isle of Wight School District. Amidst all of these accolades, his true heart is that of a soul winner—ministering to anything that moves.
+  </BioDialog>
+  <BioDialog id="belinda-moss-bio" label="About Dr. Belinda G. Moss">
+    <strong>Dr. Belinda G. Moss</strong> is an anointed speaker and writer specializing in empowering people of all faiths and lifestyles to grow and develop emotionally and spiritually to achieve their divine purpose. At some point, she purports, “you must get the right purpose for you being here.” This is one of the many gifts she has been graced with for the Body of Christ. A prolific writer, her first work, “Depression Exposed, A Spiritual Enlightenment on A Dark Subject,” is not only transforming lives in the religious community, but is also being used by government agencies, particularly the armed forces, to empower their people to persevere in the midst of adversity. Her wisdom has landed her on television stations both nationally and globally. Now the author of five books, her latest book, “Unveiling Your Divine Destiny,” is sure to educate and mobilize people out of insignificance into influencers. Dr. Moss is the CEO and founder of A Fresh Start Freedom Initiative, Inc., a program designed to reduce the recidivism rate in our penal systems by transforming the lives of nonviolent, first-time offenders. This woman will not quit until she has completed every assignment that will make a monumental impact on suffering humanity.
+  </BioDialog>
+</BaseLayout>
+
+<script>import '../scripts/videos.ts';</script>
+
+<style>
+  .hero { background: #000 var(--photo) 50% 50% / cover; color: #fff; text-align: center; }
+  .hero__inner { display: flex; flex-direction: column; align-items: center; padding-top: 200px; }
+  .hero h1, .hero h2 { color: #fff; text-transform: uppercase; }
+  .hero h1 { font-size: 65px; animation: from-top 0.8s both; }
+  .hero__tagline { margin-bottom: 10px; font: 300 32px/1.4 var(--font-heading); letter-spacing: 8px; text-transform: uppercase; animation: fade 1s 0.3s both; }
+  .hero__live { margin-bottom: 30px; font-size: 22px; gap: 4px; animation: fade 1s 0.5s both; }
+  .hero h2 { margin-bottom: 10px; font-size: 28px; animation: from-bottom 0.8s 0.5s both; }
+  .hero__text { margin-bottom: 20px; animation: from-bottom 0.8s 0.6s both; }
+  .hero__decrees { margin-bottom: 20px; animation: fade 1s 0.7s both; }
+  @keyframes fade { from { opacity: 0; } }
+  @keyframes from-top { from { opacity: 0; translate: 0 -50px; } }
+  @keyframes from-bottom { from { opacity: 0; translate: 0 50px; } }
+
+  .welcome__title { margin-bottom: 40px; }
+  .mission { padding: 0 30px; }
+  .mission hr { width: 80%; margin: 20px auto; border: 0; border-top: 2px solid var(--color-sky); }
+  .mission__label { font-size: 22px; font-weight: 700; font-style: italic; }
+  .mission__vision { margin-bottom: 30px; }
+  .services { display: grid; place-items: center; background: var(--color-mist); border-left: 3px solid var(--color-sky); }
+
+  .pastor--sky { background: radial-gradient(#fff, #d0deeb); }
+  .pastor--slate { background: radial-gradient(#fff, #b7c0c9); }
+  .pastor__container { padding-bottom: 0; }
+  .pastor__heading { margin-bottom: 40px; }
+  .pastor__columns { align-items: center; }
+  .pastor__card { padding: 30px; background: #fff; border-radius: 4px; box-shadow: 0 0 20px 6px rgb(74 87 99 / 0.24); }
+  .pastor__card h3, .pastor__card p, .pastor__signature { margin-bottom: 10px; }
+  .pastor__signature { width: 300px; }
+
+  .visit__times { display: grid; place-items: center; }
+  .visit__map { width: 100%; max-width: 490px; height: 380px; border: 0; }
+
+  .replays-section { background: var(--photo) 50% 50% / cover; isolation: isolate; }
+  .replays-section::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #000; opacity: 0.6; }
+  .replays-section h2, .replays-section h3 { color: #fff; }
+  .replays-section h2 { margin-bottom: 40px; }
+  .divider { display: flex; align-items: center; gap: 16px; padding: 24px 0; }
+  .divider::after { content: ''; flex: 1; height: 2px; background: #fff; }
+  .subscribe { display: inline-flex; align-items: center; gap: 8px; margin-top: 5px; padding: 7px 14px; font-size: 13px; line-height: 20px; color: #fff; background: #0f61a8; border-radius: 4px; }
+  .subscribe:hover { box-shadow: inset 0 0 10px 20px rgb(255 255 255 / 0.15); }
+
+  .book { align-items: start; }
+  .book__cover { width: 100%; }
+  .book__subtitle { display: block; margin: 10px 0 20px; font-size: 20px; font-weight: 600; }
+  .book__description { margin-bottom: 20px; }
+  @media (min-width: 768px) { .book--right .book__cover { order: 1; } }
+
+  @media (max-width: 1119px) {
+    .hero__inner { padding: 166px 15px 30px; }
+    .hero h1 { font-size: 41px; }
+    .hero__tagline { font-size: 15px; }
+    .hero h2 { font-size: 22px; }
+  }
+  @media (max-width: 1023px) {
+    .services { padding: 15px 0; }
+    .pastor__container { padding-bottom: 40px; }
+    .pastor__columns { gap: 0; }
+    .pastor__photo { order: -1; margin: 0 auto; }
+  }
+  @media (max-width: 767px) {
+    .book__cover { width: 300px; margin: 0 auto; }
+    .hero__inner { padding-top: 215px; }
+    .hero h1 { font-size: 28px; }
+    .hero__tagline { font-size: 13px; letter-spacing: 3px; }
+    .hero__live { margin-bottom: 15px; }
+    .hero h2 { margin: 0; font-size: 16px; }
+    .hero__text { font-size: 16px; }
+  }
+</style>

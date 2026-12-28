@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import { SITE } from '../data/site';
+---
+<BaseLayout title="Terms and Conditions – Soteria Life Center" description="Terms and conditions for using the Soteria Life Center website, its livestreams, online giving, downloads and text messages.">
+  <PageHeader title="Terms and Conditions" />
+  <section class="section">
+    <div class="container container--narrow prose legal">
+      <p><strong>Last updated: December 27, 2026</strong></p>
+      <p>These terms and conditions apply to your use of the Soteria Life Center website at soterialc.org (the “Website”). “Soteria Life Center,” “SLC,” “we,” “us” and “our” mean Soteria Life Center, 936 S Church Street, Smithfield, VA 23430. By using the Website, you accept these terms. If you do not agree with them, please do not use the Website.</p>
+
+      <h2 class="title-sm">Using the Website</h2>
+      <p>You are welcome to use the Website to learn about our church, watch our services, contact us and give. You agree not to:</p>
+      <ul>
+        <li>use the Website in any way that is unlawful, fraudulent or harmful;</li>
+        <li>send false information, spam or abusive messages through our forms;</li>
+        <li>try to gain access to restricted areas of the Website, or interfere with its security or operation; or</li>
+        <li>copy content from the Website by automated means, or use it to send unsolicited messages.</li>
+      </ul>
+
+      <h2 class="title-sm">Our content</h2>
+      <p>Unless otherwise stated, Soteria Life Center or its licensors own the content on the Website, including the text, photos, logos, videos and downloads. You may view it, share links to it, and print or download it, including our yearly decrees, for your own personal, non-commercial use. Please ask us before you republish, sell, edit or use it for any other purpose.</p>
+      <p>Scripture quotations belong to the publishers of the translations they are taken from.</p>
+
+      <h2 class="title-sm">Livestreams and replays</h2>
+      <p>Our services are streamed and hosted on YouTube. When you play a video, YouTube’s own <a href="https://www.youtube.com/t/terms">Terms of Service</a> and <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a> also apply. Broadcast times may change, and we cannot promise that every service will be streamed or stay available.</p>
+
+      <h2 class="title-sm">Giving</h2>
+      <p>Gifts to Soteria Life Center are voluntary. Online gifts and pledges are made on the website of our giving provider, Amplify, and its terms and privacy policy apply to your payment. We do not collect or store your card or bank details on this Website.</p>
+      <p>Please check the amount and frequency before you submit a gift. If you believe a gift was made by mistake, or you need help changing a recurring gift, contact us as soon as possible. For questions about the tax treatment of your gift, please speak with a tax advisor.</p>
+
+      <h2 class="title-sm">Books and other websites</h2>
+      <p>The Website links to websites we do not operate, such as the bookstore where Dr. Moss’s books are sold, YouTube, Google Maps and our giving provider. Orders, payments, shipping and returns are handled by those websites under their own terms. We are not responsible for their content or practices.</p>
+
+      <h2 class="title-sm">Messages you send us</h2>
+      <p>When you use one of our forms, please give accurate information and do not include sensitive details such as payment information. We use what you send to respond to you, as described in our <a href="/privacy-policy/">Privacy Policy</a>. Our forms are not monitored around the clock and should not be used for emergencies.</p>
+
+      <h2 class="title-sm">Text messages</h2>
+      <p>If you choose to sign up for text messages from Soteria Life Center, these terms also apply:</p>
+      <ul>
+        <li><strong>What you will receive:</strong> church news, such as service, event and ministry updates. The number of messages varies.</li>
+        <li><strong>Signing up:</strong> we only text people who have given us their mobile number and agreed to receive messages. Agreeing is never a condition of giving or of taking part in church life.</li>
+        <li><strong>Cost:</strong> message and data rates may apply, depending on your mobile plan.</li>
+        <li><strong>Stopping:</strong> reply STOP to any message, or call or email us and we will remove your number. You may receive one last message confirming it.</li>
+        <li><strong>Help:</strong> reply HELP, call <a href={SITE.phoneHref}>{SITE.phone}</a> or email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</li>
+        <li><strong>Privacy:</strong> we do not sell your mobile number or share it with others for their own marketing. See our <a href="/privacy-policy/">Privacy Policy</a>.</li>
+      </ul>
+
+      <h2 class="title-sm">Spiritual content</h2>
+      <p>The teaching, testimonies, books and other content on the Website are offered for spiritual encouragement and general information. They are not medical, mental health, legal or financial advice, and do not replace the care of a qualified professional. If you or someone you know is in danger, call 911. In the United States, you can call or text 988 at any time to reach the Suicide &amp; Crisis Lifeline.</p>
+
+      <h2 class="title-sm">No warranties</h2>
+      <p>We work to keep the Website accurate and available, but we provide it “as is” and “as available,” without warranties of any kind, express or implied. Service times, events and other details may change. Please contact us to confirm anything important.</p>
+
+      <h2 class="title-sm">Limitation of liability</h2>
+      <p>To the fullest extent permitted by law, Soteria Life Center and its pastors, ministers, staff and volunteers are not liable for any indirect, incidental or consequential loss arising from your use of the Website, or from being unable to use it. Nothing in these terms limits liability that cannot be limited by law.</p>
+
+      <h2 class="title-sm">Changes to these terms</h2>
+      <p>We may update these terms from time to time. The current version will always be on this page, with the date it was last updated. By continuing to use the Website after a change, you accept the updated terms.</p>
+
+      <h2 class="title-sm">Governing law</h2>
+      <p>These terms are governed by the laws of the Commonwealth of Virginia. Any dispute relating to them will be handled by the state or federal courts located in Virginia. If any part of these terms is found to be unenforceable, the rest still applies.</p>
+
+      <h2 class="title-sm">Contact us</h2>
+      <p>If you have any questions about these terms, please contact us:</p>
+      <p>Soteria Life Center<br />936 S Church Street<br />Smithfield, VA 23430<br /><a href={SITE.phoneHref}>{SITE.phone}</a><br /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .legal > h2 { margin: 24px 0; }
+  .legal > ul > li + li { margin-top: 8px; }
+</style>

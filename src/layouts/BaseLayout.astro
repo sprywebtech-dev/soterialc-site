@@ -1,0 +1,60 @@
+---
+import '../styles/global.css';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import { SITE } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Homepage: header sits on the hero photo. */
+  overlayHeader?: boolean;
+  noindex?: boolean;
+}
+const { title, description, overlayHeader = false, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const shareImage = `${SITE.url}/share.jpg`;
+const church = {
+  '@context': 'https://schema.org',
+  '@type': 'Church',
+  '@id': `${SITE.url}/#church`,
+  name: SITE.name,
+  url: `${SITE.url}/`,
+  logo: `${SITE.url}/icon-192.png`,
+  image: shareImage,
+  telephone: '+1-757-356-9727',
+  faxNumber: '+1-757-356-0457',
+  email: SITE.email,
+  address: { '@type': 'PostalAddress', streetAddress: '936 S Church Street', addressLocality: 'Smithfield', addressRegion: 'VA', postalCode: '23430', addressCountry: 'US' },
+  geo: { '@type': 'GeoCoordinates', latitude: 36.9766174, longitude: -76.6123432 },
+  sameAs: [SITE.youtube],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={shareImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" />
+    <link rel="icon" href="/icon-192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/roboto-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(church).replace(/</g, '\\u003c')} />
+  </head>
+  <body>
+    <Header overlay={overlayHeader} />
+    <main><slot /></main>
+    <Footer />
+  </body>
+</html>

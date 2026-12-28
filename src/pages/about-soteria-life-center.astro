@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import Icon from '../components/ui/Icon.astro';
+import Waves from '../components/ui/Waves.astro';
+import { MINISTERS } from '../data/ministers';
+
+const beliefs = [
+  'We believe the Bible to be the inspired and only infallible, authoritative Word of God.',
+  'We believe that there is one God; eternally existent in three persons: God the Father, God the Son, and God the Holy Spirit.',
+  'That Jesus Christ is the Son of God, and that He was crucified, died, and was buried. On the third day, He rose from the dead, and later ascended into heaven, where He remains at the right hand of God Almighty.',
+  'That after death, eternal life continues either in heaven or hell, based on your decision to make Jesus Christ your Lord and Savior.',
+  'We believe in water baptism by immersion in the Name of our Lord Jesus Christ and observance of the Lord’s Supper.',
+  'In divine healing—the restoration of health to those who believe and act on the truths written in God’s Word. We further believe that Jesus is our Healer, and that by His stripes, we are already healed.',
+];
+---
+<BaseLayout title="About Soteria Life Center – Soteria Life Center" description="What we believe at Soteria Life Center in Smithfield, VA, and the ministers who serve our church family.">
+  <PageHeader title="About Soteria Life Center" />
+  <section class="section">
+    <div class="container container--narrow">
+      <h2 class="title-md">Our Beliefs</h2>
+      <p class="intro"><strong>SLC accepts the Holy Scriptures as the revealed will of God, the all-sufficient rule for faith and practice, and for the purpose of maintaining general unity, adopts the following statement of fundamental truths:</strong></p>
+      <ul class="beliefs">{beliefs.map((b) => <li><Icon name="check" size={20} />{b}</li>)}</ul>
+    </div>
+  </section>
+  <section class="section section--mist">
+    <Waves height={27} flip mirror />
+    <Waves height={25} mirror />
+    <div class="container ministers__container">
+      <h2 class="title-lg">Our Ministers</h2>
+      <ul class="ministers">
+        {MINISTERS.map((m) => (
+          <li><Image src={m.photo} alt={`${m.title} ${m.name}`} width={160} height={214} quality={90} /><p>{m.title}<br />{m.name}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section class="section section--spaced">
+    <div class="container center">
+      <h2 class="title-lg upper">Special Events</h2>
+      <p class="events__text">Check out our events page for upcoming events</p>
+      <a class="btn btn--outline" href="/events/">See All Events<Icon name="arrow-right" size={16} /></a>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .intro { margin: 30px 0; }
+  .beliefs { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+  .beliefs li { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; }
+  .beliefs li :global(.icon) { flex: none; }
+  .ministers__container { padding-top: 96px; }
+  .ministers { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; margin: 39px 0 0; padding: 0; list-style: none; }
+  .ministers li { display: flex; flex-direction: column; align-items: center; min-width: 160px; text-align: center; }
+  .ministers img { margin-bottom: 20px; box-shadow: 0 0 20px 6px #00000025; }
+  .events__text { margin-bottom: 15px; }
+</style>
