@@ -15,7 +15,7 @@ export const SITE = {
 };
 
 /** Cloudflare Turnstile widget site key. Empty = off (review); set at go-live. */
-export const TURNSTILE_SITEKEY = '';
+export const TURNSTILE_SITEKEY = '0x4AAAAAAHF0MXjJcHuFYNFO';
 
 export const NAV = [
   { label: 'Home', href: '/' },

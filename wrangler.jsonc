@@ -24,7 +24,7 @@
     "SUBJECT": "New Message - Soteria Life Center",
     // Cloudflare Turnstile: leave empty until go-live (turns it off). At go-live set "soterialc.org,www.soterialc.org"
     // together with TURNSTILE_SITEKEY in src/data/site.ts and the TURNSTILE_SECRET secret.
-    "TURNSTILE_HOSTNAMES": ""
+    "TURNSTILE_HOSTNAMES": "soterialc.org,www.soterialc.org"
   },
   // Secrets (set with `npx wrangler secret put NAME`, never in this file):
   // YOUTUBE_API_KEY, ADMIN_PASSWORD, BREVO_API_KEY, TURNSTILE_SECRET
